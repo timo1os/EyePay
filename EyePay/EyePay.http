@@ -1,0 +1,6 @@
+@EyePay_HostAddress = http://localhost:5136
+
+GET {{EyePay_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
