@@ -1,4 +1,9 @@
 
+using EyePay.Data.Context;
+using EyePay.Services;
+using Microsoft.EntityFrameworkCore;
+using Scalar.AspNetCore;
+
 namespace EyePay
 {
     public class Program
@@ -12,6 +17,9 @@ namespace EyePay
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+            builder.Services.AddDbContext<AppDbContext>(options =>
+                options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+            builder.Services.AddScoped<ICustomerService, CustomerService>();
 
             var app = builder.Build();
 
@@ -19,6 +27,7 @@ namespace EyePay
             if (app.Environment.IsDevelopment())
             {
                 app.MapOpenApi();
+                app.MapScalarApiReference();
             }
 
             app.UseHttpsRedirection();
