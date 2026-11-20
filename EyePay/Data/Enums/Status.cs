@@ -1,6 +1,6 @@
 ﻿namespace EyePay.Data.Enums
 {
-    public enum AccountStatus
+    public enum Status
     {
         Active = 1,
         Frozen = 2,

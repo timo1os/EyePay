@@ -6,9 +6,9 @@ namespace EyePay.Services
     {
         static List<Customer> customers = new List<Customer>
         {
-            new Customer { Id = Guid.NewGuid(), Name = "John Doe", PhoneNum = "1234567890", AccountStatus = Data.Enums.AccountStatus.Active },
-            new Customer { Id = Guid.NewGuid(), Name = "Jane Smith", PhoneNum = "0987654321", AccountStatus = Data.Enums.AccountStatus.Frozen },
-            new Customer { Id = Guid.NewGuid(), Name = "Alice Johnson", PhoneNum = "5555555555", AccountStatus = Data.Enums.AccountStatus.Closed }
+            new Customer { Id = Guid.NewGuid(), Name = "John Doe", PhoneNum = "1234567890", AccountStatus = Data.Enums.Status.Active },
+            new Customer { Id = Guid.NewGuid(), Name = "Jane Smith", PhoneNum = "0987654321", AccountStatus = Data.Enums.Status.Frozen },
+            new Customer { Id = Guid.NewGuid(), Name = "Alice Johnson", PhoneNum = "5555555555", AccountStatus = Data.Enums.Status.Closed }
         };
 
         public async Task<Customer> CreateCustomerAsync(Customer customer)

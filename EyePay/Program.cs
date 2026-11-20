@@ -17,8 +17,8 @@ namespace EyePay
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
-            builder.Services.AddDbContext<AppDbContext>(options =>
-                options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+            string connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+            builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connectionString, o => o.UseVector()));
             builder.Services.AddScoped<ICustomerService, CustomerService>();
 
             var app = builder.Build();
