@@ -10,7 +10,7 @@ namespace EyePay.Data.Configurations
         public void Configure(EntityTypeBuilder<Account> builder)
         {
             builder.HasKey(a => a.Id);
-            builder.Property(a => a.Status).IsRequired();
+            builder.Property(a => a.AccountStatus).IsRequired();
             builder.Property(a => a.Balance).IsRequired().HasColumnType("decimal(18,2)");
             builder.Property(a => a.DailyTransactionLimit).IsRequired().HasColumnType("decimal(18,2)");
             builder.Property(a => a.SingleTransactionLimit).IsRequired().HasColumnType("decimal(18,2)");

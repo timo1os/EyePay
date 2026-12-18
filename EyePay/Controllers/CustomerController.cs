@@ -1,7 +1,6 @@
 ﻿using EyePay.Data.Entities;
 using EyePay.DTOs.Customer;
 using EyePay.Services;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EyePay.Controllers
@@ -26,20 +25,14 @@ namespace EyePay.Controllers
         [HttpPost("Create")]
         public async Task<ActionResult<GetCustomerDTO>> CreateCustomer(CreateCustomerDTO dto)
         {
-            var createdCustomer = await service.CreateCustomerAsync(dto);
-            return CreatedAtAction(nameof(GetCustomer), new { id = createdCustomer.Id }, createdCustomer);
+            GetCustomerDTO createdCustomer = await service.CreateCustomerAsync(dto);
+            return Ok(createdCustomer);
         }
 
-        [HttpPut()]
+        [HttpPut("Update")]
         public async Task<ActionResult<GetCustomerDTO>> UpdateCustomer(UpdateCustomerDTO dto)
         {
-            Customer customerToUpdate = new Customer
-            {
-                Id = dto.Id,
-                Name = dto.Name ?? string.Empty,
-                PhoneNum = dto.PhoneNumber ?? string.Empty
-            };
-            bool updatedCustomer = await service.UpdateCustomerAsync(customerToUpdate);
+            bool updatedCustomer = await service.UpdateCustomerAsync(dto);
             return updatedCustomer is false ? NotFound("Customer Not found") : Ok(updatedCustomer);
         }
 

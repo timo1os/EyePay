@@ -50,12 +50,12 @@ namespace EyePay.Services
             return await context.Customers.FindAsync(id);
         }
 
-        public async Task<bool> UpdateCustomerAsync(Customer customer)
+        public async Task<bool> UpdateCustomerAsync(UpdateCustomerDTO customer)
         {
-            var existingCustomer = await context.Customers.FindAsync(customer.Id);
+            Customer? existingCustomer = await context.Customers.FindAsync(customer.Id);
             if (existingCustomer is null) return false;
-            existingCustomer.Name = customer.Name;
-            existingCustomer.PhoneNum = customer.PhoneNum;
+            existingCustomer.Name = customer.Name ?? string.Empty;
+            existingCustomer.PhoneNum = customer.PhoneNum ?? string.Empty;
             context.Customers.Update(existingCustomer);
             await context.SaveChangesAsync();
             return true;

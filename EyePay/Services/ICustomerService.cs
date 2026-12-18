@@ -8,7 +8,7 @@ namespace EyePay.Services
         Task<List<Customer>> GetAllCustomersAsync();
         Task<Customer?> GetCustomerAsync(Guid id);
         Task<GetCustomerDTO> CreateCustomerAsync(CreateCustomerDTO customer);
-        Task<bool> UpdateCustomerAsync(Customer customer);
+        Task<bool> UpdateCustomerAsync(UpdateCustomerDTO customer);
         Task<bool> DeleteCustomerAsync(Guid id);
 
     }
